@@ -1,0 +1,265 @@
+---
+title: "Code for table 6"
+output: html_document
+editor_options: 
+  chunk_output_type: console
+---
+
+# Use the annualized_data_v9.Rdata as input data
+
+
+```{r setup, include=FALSE}
+cat("\014") 
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Set script name
+
+```{r}
+file_name <- "Table_6"
+```
+
+# Load packages
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library(tidyr)
+library(dplyr)
+library(lmtest)
+library(sandwich)
+```
+
+# Load transformed lagged characteristics
+
+```{r}
+load("../data_sets/scaled_annual_data_JFE.Rdata")
+```
+
+# Load masked fund returns
+
+```{r}
+load("../data_sets/masked_fund_returns.Rdata")
+```
+
+
+# Functions
+
+```{r}
+computePortfolioReturns <- function(w,fund.returns){
+  portf_ret <- array(NA,c(12,1))
+  w_matrix <- c()
+  for(r in 1:12){
+    portf_ret[r]  <-  sum(w*fund.returns[,r],na.rm = TRUE)
+    if(r<12){
+      w <- w*(1+fund.returns[,r+1]) %>% 
+        ifelse(is.na(.),0,.) 
+      w <- w/sum(w)
+      w_matrix <- cbind(w_matrix,w)
+    }
+  }
+  return(list(portf_ret=portf_ret,w_matrix=w_matrix))
+}
+
+```
+
+
+# Fund characteristics
+
+```{r}
+vars <- c("alpha6_1mo_12m","alpha6_1mo_12m_lag_1","alpha6_tstat_lag_1","mtna_lag_1","exp_ratio_lag_1","age_lag_1","flow_12m_lag_1","mgr_tenure_lag_1","turn_ratio_lag_1","flow_vol_12m_lag_1","value_added_12m_lag_1","beta_market_tstat_lag_1","beta_profit_tstat_lag_1","beta_invest_tstat_lag_1","beta_size_tstat_lag_1","beta_value_tstat_lag_1","beta_mom_tstat_lag_1","R2_lag_1")  
+
+scaled_annual_data <- scaled_annual_data_JFE %>% 
+  select(fundno,Date,all_of(vars))
+```
+
+
+# Out-of-sample experiment
+
+
+```{r}
+
+# initialize variables
+date.vector <- sort(unique(scaled_annual_data$Date))
+total_size <- length(date.vector)
+panel_length <- 10
+
+# vars to perform double sorting
+selectivity_vars <- c("R2","market_beta_tstat")
+performance_vars <- c("alpha_tstat","value_added")
+
+# list of models (must be implemented according to that sequence)
+models <- c(paste(rep(paste0("double_sorting_",performance_vars), each = length(selectivity_vars)), selectivity_vars,sep="_")) # sort on performance, then selectivity
+
+# names of all strategies
+strategies_double_sorting <- models
+
+# initialize matrices for storing portfolio returns
+this_portf_ret_DB <- c()
+portf_ret_matrix_DB <- c()
+
+# initialize vector for portfolio dates
+portf_dates <- c()
+
+# initialize variables for turnover computation
+w.big.DB <- array(0,c(n_distinct(scaled_annual_data$fundno),(total_size-panel_length),length(strategies_double_sorting))) 
+rownames(w.big.DB) <- sort((unique(scaled_annual_data$fundno)))
+turnover.DB <- array(0,c((total_size-panel_length),length(strategies_double_sorting)))
+
+# vars to perform double sorting 
+selectivity_vars <- c("R2_lag_1","beta_market_tstat_lag_1")
+performance_vars <- c("alpha6_tstat_lag_1","value_added_12m_lag_1")
+
+# Start recursion
+for(t in 1:(total_size-panel_length)){
+  
+  print(paste("Iteration",t,"out of",total_size-panel_length))
+  
+  index <- 1
+  
+  #-----------------------------------
+  #         DATA
+  #------------------------------------
+  
+  # funds in this iteration
+  fund_codes <- scaled_annual_data %>% 
+    filter(Date %in% date.vector[t+panel_length]) %>% 
+    dplyr::select(fundno) %>% 
+    as.matrix() %>% 
+    as.character()
+  
+  # fund returns of this iteration
+  initial.portf.date <- paste0(substr(date.vector[t+panel_length],1,4),"01")
+  final.portf.date <-date.vector[t+panel_length]
+  fund.returns <- masked_fund_returns %>%
+    ungroup() %>% 
+    dplyr::select(Date,fundno,mret) %>%
+    filter(Date>=initial.portf.date,Date<=final.portf.date,fundno %in% fund_codes) %>% 
+    spread(.,fundno,mret) %>%
+    dplyr::select(-Date) %>%
+    t() %>%
+    as.matrix()
+  
+  #-----------------------------------
+  #         START MODELLING
+  #------------------------------------
+  
+  #-----------------------------------
+  # Double sorting on first performance, second selectivity
+  #-----------------------------------
+  for (i in seq_along(performance_vars)){
+    for (j in seq_along(selectivity_vars)){
+      # sort funds
+      performance_var <- performance_vars[i]
+      selectivity_var <- selectivity_vars[j]
+      print(paste("sorting on (TRANSFORMED)",performance_var,"and",selectivity_var))
+      sorted_funds_performance_selectivity <- scaled_annual_data %>% 
+        filter(Date == date.vector[t+panel_length]) %>% 
+        select(fundno, all_of(selectivity_var), all_of(performance_var)) %>% 
+        # sorting on performance
+        filter(.[[performance_var]] > quantile(.[[performance_var]], 1-sqrt(0.10), na.rm = TRUE)) %>% 
+        # sorting on selectivity
+        filter(.[[selectivity_var]] < quantile(.[[selectivity_var]], sqrt(0.10), na.rm = TRUE)) %>% 
+        select(fundno) %>% 
+        as.matrix() %>% 
+        as.character()
+      # build portfolios
+      w <- matrix(0,c(length(fund_codes),1))
+      rownames(w) <- fund_codes
+      w[sorted_funds_performance_selectivity,] <- 1/length(sorted_funds_performance_selectivity)
+      portf_ret <- computePortfolioReturns(w,fund.returns)$portf_ret
+      this_portf_ret_DB <- cbind(this_portf_ret_DB,portf_ret)
+      # compute turnover
+      if(t>1){
+        w.big.DB[fund_codes,t,index] <- w
+        turnover.DB[t,index] <- sum(abs(w.big.DB[,t,index]-w.big.DB[,t-1,index]))
+      }
+      index <- index+1
+    }
+  }
+  
+  #-----------------------------------
+  # Stack and reset 
+  #-----------------------------------
+  portf_ret_matrix_DB <- rbind(portf_ret_matrix_DB,this_portf_ret_DB)
+  this_portf_ret_DB <- c()
+  
+    
+  #-----------------------------------
+  # Portfolio dates
+  #-----------------------------------
+  mons <- c("01","02","03","04","05","06","07","08","09","10","11","12")
+  Dates <- as.matrix(paste0(substr(date.vector[t+panel_length],1,4),mons))
+  portf_dates <- rbind(portf_dates,Dates)
+  
+}
+
+```
+
+
+# Data frame for portfolio returns and dates
+
+```{r}
+df.returns <- data.frame(portf_dates,portf_ret_matrix_DB)
+
+names(df.returns) <- c("portf_dates",models)
+
+save(df.returns,file=paste0("Portfolio_returns_",file_name,".Rdata"))
+```
+
+# Load data for the fama-french nad liquidity factors
+
+```{r}
+FF_factors <- as.data.frame(data.table::fread("../data_sets/F-F_Research_Data_5_Factors_2x3.CSV",fill=TRUE))
+FF_factors <- FF_factors[1:690,]
+
+MOM <- as.data.frame(data.table::fread("../data_sets/F-F_Momentum_Factor.csv",fill=TRUE))
+MOM <- MOM[1:1128,]
+
+LIQ <- read.table("../data_sets/liq_data_1962_2020.txt", quote="\"", comment.char="%")
+LIQ <- LIQ[,c(1,3)]
+colnames(LIQ) <- c("V1","LIQ")
+LIQ$LIQ <- LIQ$LIQ*100
+
+
+FF_factors <- merge(FF_factors,MOM,by = c("V1"))
+FF_factors <- merge(FF_factors,LIQ,by = c("V1"))
+```
+
+# FF5+MOM+LIQ portfolio alphas
+
+```{r}
+FF_factors_filtered <- FF_factors %>%
+  filter(V1 %in% df.returns$portf_dates) %>%
+  dplyr::select(-V1) 
+
+FF_factors_filtered <- lapply(FF_factors_filtered,as.numeric)
+FF_factors_filtered <- data.frame(matrix(unlist(FF_factors_filtered), nrow=length(FF_factors_filtered[[1]]), byrow=F))
+
+colnames(FF_factors_filtered) <- c("Mkt-Rf","SMB","HML","RMW","CMA","Rf","MOM","LIQ")
+
+df.regressions <- cbind.data.frame(df.returns[,-1])
+
+table.alphas <- array(0,(c(2*ncol(df.regressions),2)))
+colnames(table.alphas) <- c("Strategy","FF5+MOM+LIQ")
+
+index <- seq(from=1, to=nrow(table.alphas), by=2)
+
+asterisks <- function(x){
+  cut(x,breaks = c(-Inf, 0.01, 0.05, 0.10, Inf),
+      labels = c("***", "**", "*", ""))
+}
+
+for(i in 1:ncol(df.regressions)){
+  to.model <- cbind(portf_ret=df.regressions[,i]*100,FF_factors_filtered)
+  table.alphas[index[i],1] = c(colnames(df.regressions)[i])
+  table.alphas[index[i]+1,1] = ""
+  # alphas
+  model1 <- lm(portf_ret-Rf ~ `Mkt-Rf`+ SMB + HML + CMA + RMW + MOM + LIQ, data = to.model)
+  model <- coeftest(model1,vcov = NeweyWest(model1, lag = 12, prewhite = FALSE))
+  table.alphas[index[i],2] = as.matrix(round(model[1,1],digits=3))
+  table.alphas[index[i],2] = paste0(format(round(model[1,1],3),nsmall = 3),asterisks(model[1,4]))
+  table.alphas[index[i]+1,2] = paste0("(",format(round(model[1,2],3),nsmall = 3),")")
+}
+
+View(table.alphas)
+```
+

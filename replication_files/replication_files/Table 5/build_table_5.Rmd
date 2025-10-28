@@ -1,0 +1,143 @@
+---
+title: "Code for building Table 5"
+output: html_document
+editor_options: 
+  chunk_output_type: console
+---
+
+
+```{r setup, include=FALSE}
+cat("\014") 
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Set script name
+
+```{r}
+file_name <- "Table_5"
+```
+
+# Load packages
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library(tidyr)
+library(dplyr)
+library(lmtest)
+library(sandwich)
+library(openxlsx)
+library(PerformanceAnalytics)
+```
+
+# Load data for the fama-french and liquidity factors
+
+```{r}
+FF_factors <- as.data.frame(data.table::fread("../data_sets/F-F_Research_Data_5_Factors_2x3.CSV",fill=TRUE))
+FF_factors <- FF_factors[1:690,]
+
+MOM <- as.data.frame(data.table::fread("../data_sets/F-F_Momentum_Factor.csv",fill=TRUE))
+MOM <- MOM[1:1128,]
+
+LIQ <- read.table("../data_sets/liq_data_1962_2020.txt", quote="\"", comment.char="%")
+LIQ <- LIQ[,c(1,3)]
+colnames(LIQ) <- c("V1","LIQ")
+LIQ$LIQ <- LIQ$LIQ*100
+
+
+FF_factors <- merge(FF_factors,MOM,by = c("V1"))
+FF_factors <- merge(FF_factors,LIQ,by = c("V1"))
+```
+
+
+# Load data frames of portfolio returns fo the top-10% portfolios
+
+```{r}
+# Machine learning strategies
+load("../data_sets/Portfolio_returns_Tables_3_to_5.Rdata")
+df1 <- df.returns
+rm(df.returns)
+
+# equally-weighted strategy
+load("../data_sets/Portfolio_returns_EW_method_Tables_3_to_5.Rdata")
+df2 <- df.returns
+rm(df.returns)
+
+# asset-weighted strategy
+load("../data_sets/Portfolio_returns_AW_method_Tables_3_to_5.Rdata")
+df3 <- df.returns
+rm(df.returns)
+
+# bind
+df.returns=data.frame(df1[,c("portf_dates","xgb_EW_top_10","rf_EW_top_10","enet_EW_top_10","ols_EW_top_10")],df2,df3) 
+rm(df1,df2,df3)
+```
+
+
+# Table 5
+
+```{r,warning=FALSE,message=FALSE}
+
+
+# information ratio (realized alpha divided by idiosincratic vol)
+FF_factors_filtered <- FF_factors %>%
+  filter(V1 %in% df.returns$portf_dates) %>%
+  dplyr::select(-V1) 
+FF_factors_filtered <- lapply(FF_factors_filtered,as.numeric)
+FF_factors_filtered <- data.frame(matrix(unlist(FF_factors_filtered), nrow=length(FF_factors_filtered[[1]]), byrow=F))
+colnames(FF_factors_filtered) <- c("Mkt-Rf","SMB","HML","RMW","CMA","Rf","MOM","LIQ")
+
+IR <- function(portf_ret,factors){
+  df.regression <- cbind.data.frame(portf_ret=portf_ret*100,factors)
+  model <- lm(portf_ret-Rf ~ `Mkt-Rf`+ SMB + HML + CMA + RMW + MOM, data = df.regression)
+  realized_alpha <- model$residuals + model$coefficients[1]
+  IR <- model$coefficients[1]/sd(model$residuals)
+}
+InfRatio <- apply(df.returns[,-1],2,function(x)IR(portf_ret=x,factors = FF_factors_filtered))
+
+
+rf <- FF_factors %>% 
+  select(V1,RF) %>% 
+  filter(V1 %in% df.returns$portf_dates) %>% 
+  mutate(rf = as.numeric(RF)/100) %>% 
+  select(rf) %>% 
+  unlist() %>% 
+  as.numeric()
+
+df.excess.returns <- df.returns[,-c(1,9)] - rf
+
+Mean_excess_return <- apply(df.excess.returns,2,mean)
+Std.dev. <- apply(df.excess.returns,2,sd)
+Sortino <- apply(df.excess.returns,2,function(x) PerformanceAnalytics::SortinoRatio(x))
+SharpeRatio <- apply(df.excess.returns,2,function(x) mean(x)/sd(x))
+Drawndown <- apply(df.excess.returns,2,function(x) PerformanceAnalytics::maxDrawdown(x,geometric = TRUE,invert = TRUE))
+VaR <- apply(df.excess.returns,2,function(x) -PerformanceAnalytics::VaR(x,p=.99,method="historical"))
+
+# Turnovers of GB, RF, OLS, EN
+load("../data_sets/Turnovers_Tables_3_to_5.Rdata")
+turnovers_ML <- turnover.EW %>%
+  as.data.frame() %>% 
+  select(all_of(c("xgb_EW_top_10","rf_EW_top_10","enet_EW_top_10","ols_EW_top_10"))) %>% 
+  colMeans()
+# Turnover of EW
+load("../data_sets/Turnovers_EW_method_Tables_3_to_5.Rdata")
+turnovers_EW <- turnover.EW %>%
+  as.data.frame() %>% 
+  colMeans()
+# Turnover of AW
+load("../data_sets/Turnovers_AW_method_Tables_3_to_5.Rdata")
+turnovers_AW <- turnover.AW %>%
+  as.data.frame() %>% 
+  colMeans()
+# Bind
+Turnovers <- c(turnovers_ML,turnovers_EW,turnovers_AW)
+
+# Build table
+Table_portfolio_performance <- rbind(Mean_excess_return,Std.dev.,SharpeRatio,InfRatio,Sortino,Drawndown,VaR,Turnovers) %>% 
+  t() %>% 
+  as.data.frame()
+Table_portfolio_performance <- cbind(strategy=colnames(df.excess.returns),Table_portfolio_performance)
+rownames(Table_portfolio_performance) <- NULL
+
+View(Table_portfolio_performance)
+writexl::write_xlsx(as.data.frame(Table_portfolio_performance),path=paste0("Table_5.xlsx"))
+```
+

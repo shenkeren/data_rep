@@ -1,0 +1,607 @@
+\documentclass[preprint,authoryear,review,12pt]{elsarticle}
+%\documentclass[letterpaper,12pt]{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{lscape}
+\usepackage{fullpage}
+\usepackage{bigfoot}
+\usepackage{graphicx,color} % Para escrever em cores
+\usepackage{graphics}
+%\usepackage{subfig}
+\usepackage{ae}
+\usepackage[english]{babel}
+%\usepackage[latin1]{inputenc}
+\usepackage[T1]{fontenc}
+%\usepackage[ansinew]{inputenc}
+\usepackage{pdflscape}
+\usepackage{url}
+\usepackage{setspace}
+\usepackage{tabularx}
+\usepackage{dcolumn}
+\usepackage{rotating}
+%\usepackage{a4wide}
+%\usepackage{supertabular}
+\usepackage[lmargin=2cm, rmargin=2cm,tmargin=2.0cm,bmargin=2.5cm]{geometry}
+\usepackage{fullpage}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{geometry}
+\usepackage{rotating}
+\usepackage{bigstrut}
+%\usepackage{natbib}
+\usepackage{comment}
+\usepackage{lscape}
+%\usepackage{authblk}
+%\usepackage{subfigure}
+\usepackage{subcaption}
+\usepackage{lmodern}
+\hyphenation{Spe-ci-fi-ca-tions}
+\hyphenation{En-vi-ron-ment}
+\hyphenation{ob-ser-va-tions}
+\hyphenation{out-per-form}
+\hyphenation{Go-vern-ment}
+
+\usepackage[round]{natbib}
+%\bibliographystyle{apalike}
+
+
+
+\bibliographystyle{chicago}
+
+\usepackage{physics}
+\usepackage{tikz}
+\usepackage{mathdots}
+\usepackage{yhmath}
+\usepackage{cancel}
+\usepackage{color}
+\usepackage{siunitx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amssymb}
+\usepackage{gensymb}
+\usepackage{extarrows}
+\usepackage{booktabs}
+\usetikzlibrary{fadings}
+\usetikzlibrary{patterns}
+\usetikzlibrary{shadows.blur}
+\usetikzlibrary{shapes}
+
+
+%\setlength{\topmargin}{-1.5 cm}
+%\setlength{\oddsidemargin}{0 cm}
+%\setlength{\textwidth}{16.0cm}
+%\setlength{\textheight}{23cm}
+
+\newcommand{\blue}[1]{{\textcolor{blue}{#1}}}
+\newcommand{\red}[1]{{\textcolor{red}{#1}}}
+\newcommand{\green}[1]{{\textcolor{green}{#1}}}
+\newcommand{\boldblue}[1]{\blue{\textbf{#1}}}
+\newcommand{\boldred}[1]{\red{\textbf{#1}}}
+
+\pretolerance=1000
+
+\interfootnotelinepenalty=10000
+\raggedbottom
+
+\newcommand{\m}[3]{\multicolumn{#1}{#2}{#3}}
+\newcolumntype{d}[1]{D{.}{.}{#1}}
+
+\def\mathbi#1{\textbf{\em #1}}
+\newcommand{\mat}[1]{\mbox{\boldmath{$#1$}}}
+\usepackage{amssymb}
+%%% Nota: abrir com Western (ISO Latin 1) %%%%% 
+
+
+
+%\journal{}
+
+\newcommand{\myfontsize}{\fontsize{12}{12}\selectfont}
+
+
+\begin{document}
+	
+	 \begin{frontmatter}
+	
+	\title{\bfseries {\Large Replication file to ``Machine Learning and Fund Characteristics Help to\\ Select Mutual Funds with Positive Alpha''}}
+	
+\author{}
+
+\end{frontmatter}
+
+\singlespacing
+
+\newpage
+\pagenumbering{arabic}
+
+
+
+
+
+% TABLES 
+
+
+
+\clearpage
+
+
+
+\begin{table}[h]
+	
+	\begin{myfontsize}
+		\caption*{\textbf{Table 3 of the paper}}
+		
+		\begin{center}	
+			
+			\parbox{6.25in}
+				
+			\resizebox{6.0in}{!}{
+				
+
+\begin{tabular}{lcccc}
+	\hline
+	& FF3+MOM & FF5   & FF5+MOM & FF5+MOM+LIQ \bigstrut[t]\\
+	\hline
+	Gradient boosting & 0.180** & 0.224*** & 0.199** & 0.200** \bigstrut[t]\\
+	& (0.077) & (0.086) & (0.080) & (0.082) \\
+	\addlinespace
+	Random forest & 0.211** & 0.264*** & 0.224** & 0.226** \\
+	& (0.086) & (0.097) & (0.087) & (0.088) \\
+	\addlinespace
+	Elastic net & 0.044 & 0.075 & 0.091 & 0.098 \\
+	& (0.065) & (0.067) & (0.069) & (0.068) \\
+	\addlinespace
+	OLS   & 0.056 & 0.084 & 0.100 & 0.108 \\
+	& (0.063) & (0.065) & (0.066) & (0.066) \\
+	\addlinespace
+	Equally weighted & -0.018 & -0.006 & -0.018 & -0.016 \\
+	& (0.045) & (0.045) & (0.044) & (0.045) \\
+	\addlinespace
+	Asset weighted & -0.040 & -0.030 & -0.034 & -0.033 \\
+	& (0.036) & (0.035) & (0.035) & (0.036) \bigstrut[b]\\
+	\hline
+\end{tabular}%
+
+
+		
+				
+				
+				
+			}
+		\end{center}
+	\end{myfontsize}
+\end{table}
+
+%
+
+\clearpage
+\begin{table}[h]
+	\begin{myfontsize}
+		\caption*{\textbf{Table 4 of the paper}}
+		
+		\begin{center}	
+			
+			\parbox{6.25in}
+					
+			\resizebox{6.25in}{!}{
+				
+
+\begin{tabular}{lcccc}
+	\hline
+	& FF3+MOM & FF5   & FF5+MOM & FF5+MOM+LIQ \bigstrut[t]\\
+	\hline
+	Gradient boosting minus OLS & 0.125*** & 0.139** & 0.099** & 0.092** \bigstrut[t]\\
+	& (0.046) & (0.056) & (0.043) & (0.045) \\
+	\addlinespace
+	Random forest minus OLS & 0.156*** & 0.180*** & 0.124** & 0.118** \\
+	& (0.053) & (0.069) & (0.050) & (0.051) \\
+	\addlinespace
+	Elastic net minus OLS & -0.011 & -0.010 & -0.009 & -0.010 \\
+	& (0.011) & (0.010) & (0.010) & (0.010) \\
+	\addlinespace
+	Equally weighted minus OLS & -0.073 & -0.090* & -0.117** & -0.124** \\
+	& (0.048) & (0.052) & (0.048) & (0.048) \\
+	\addlinespace
+	Asset weighted minus OLS & -0.095* & -0.114** & -0.134*** & -0.141*** \\
+	& (0.049) & (0.053) & (0.051) & (0.051) \bigstrut[b]\\
+	\hline
+\end{tabular}%
+
+
+
+				
+			}
+		\end{center}
+		
+	\end{myfontsize}
+\end{table}
+
+
+
+
+\pagebreak
+\newpage
+%\begin{comment}
+\begin{table}[h]
+	
+	\begin{myfontsize}
+		\begin{center}	
+			\caption*{\textbf{Table 5 of the paper}}
+			\parbox{6.25in}
+		
+			\resizebox{6.5in}{!}{
+				
+				
+\begin{tabular}{lcccccccc}
+	\hline
+	& Mean & Standard & Sharpe & Sortino & Information & Maximum & VaR 99\% & Turnover \bigstrut[t]\\
+	& & deviation & ratio & ratio & ratio & drawdown & & \bigstrut[b]\\
+	\hline
+	\addlinespace
+		Gradient boosting & 0.91\% & 4.71\% & 0.192 & 0.293 & 0.176 & 50.3\% & 12.0\% & 1.476 \\
+		&       &       &       &       &       &       &       &  \\
+		Random forest & 0.93\% & 4.96\% & 0.188 & 0.290 & 0.163 & 55.4\% & 13.4\% & 1.410 \\
+		&       &       &       &       &       &       &       &  \\
+		Elastic net & 0.81\% & 4.81\% & 0.168 & 0.249 & 0.075 & 58.3\% & 12.4\% & 1.219 \\
+		&       &       &       &       &       &       &       &  \\
+		OLS   & 0.82\% & 4.80\% & 0.170 & 0.253 & 0.082 & 58.6\% & 12.3\% & 1.218 \\
+		&       &       &       &       &       &       &       &  \\
+		Equally weighted & 0.78\% & 4.39\% & 0.178 & 0.263 & -0.028 & 51.4\% & 10.2\% & 0.414 \\
+		&       &       &       &       &       &       &       &  \\
+		Asset weighted & 0.74\% & 4.42\% & 0.166 & 0.244 & -0.063 & 52.7\% & 10.7\% & 0.369 \\
+	\addlinespace
+	\hline
+\end{tabular}%
+
+			
+				
+				
+				
+				
+			}
+		\end{center}
+	\end{myfontsize}
+\end{table}
+
+\clearpage
+\begin{table}[h]
+	\begin{myfontsize}
+		\caption*{\textbf{Table 6 of the paper}}
+		
+		\begin{center}	
+			
+			\parbox{6.25in}
+		
+			\resizebox{6.25in}{!}{
+				
+\begin{tabular}{lcccc}
+	\toprule
+	& FF3+MOM & FF5   & FF5+MOM & FF5+MOM \\
+	Double sort on     &       &       &       & +LIQ \\
+	\midrule
+	\multicolumn{1}{l}{Alpha $t$-stat and $R^2$} & \multicolumn{1}{c}{0.184**} & \multicolumn{1}{c}{0.199**} & \multicolumn{1}{c}{0.182**} & \multicolumn{1}{c}{0.185**} \\
+	& \multicolumn{1}{c}{(0.088)} & \multicolumn{1}{c}{(0.096)} & \multicolumn{1}{c}{(0.090)} & \multicolumn{1}{c}{(0.091)} \\
+	\multicolumn{1}{l}{Alpha $t$-stat and market beta $t$-stat} & \multicolumn{1}{c}{0.183*} & \multicolumn{1}{c}{0.236**} & \multicolumn{1}{c}{0.209**} & \multicolumn{1}{c}{0.213**} \\
+	& \multicolumn{1}{c}{(0.096)} & \multicolumn{1}{c}{(0.108)} & \multicolumn{1}{c}{(0.099)} & \multicolumn{1}{c}{(0.100)} \\
+	\multicolumn{1}{l}{Value added and $R^2$} & \multicolumn{1}{c}{0.098} & \multicolumn{1}{c}{0.137} & \multicolumn{1}{c}{0.105} & \multicolumn{1}{c}{0.102} \\
+	& \multicolumn{1}{c}{(0.087)} & \multicolumn{1}{c}{(0.098)} & \multicolumn{1}{c}{(0.091)} & \multicolumn{1}{c}{(0.093)} \\
+	\multicolumn{1}{l}{Value added and market beta $t$-stat} & \multicolumn{1}{c}{0.104} & \multicolumn{1}{c}{0.172} & \multicolumn{1}{c}{0.133} & \multicolumn{1}{c}{0.132} \\
+	& \multicolumn{1}{c}{(0.096)} & \multicolumn{1}{c}{(0.110)} & \multicolumn{1}{c}{(0.099)} & \multicolumn{1}{c}{(0.102)} \\
+	\bottomrule
+\end{tabular}%
+
+
+
+				
+				
+				
+			}
+		\end{center}
+		
+	\end{myfontsize}
+\end{table}
+
+
+
+
+\clearpage
+\begin{table}[h]
+	
+	\begin{myfontsize}
+		\caption*{\textbf{Table 7 of the paper}}
+		
+		\begin{center}	
+			
+					
+			\resizebox{6.5in}{!}{
+				
+				\begin{tabular}{lccp{1in}lccc}
+					\hline
+					&  &  & \multicolumn{1}{c}{} &  &  &  &  \\ 
+					& \multicolumn{3}{c}{Panel A. Business Cycle} &  & \multicolumn{3}{c}{Panel B. Investor Sentiment} \\ 
+					&  &  & \multicolumn{1}{c}{} &  &  &  &  \\ 
+					& Expansion & Recession & Expansion $-$ Recession & \multicolumn{1}{c}{} & High & Low & High $-$ Low \\ \cline{2-4}\cline{6-8}
+					& \multicolumn{1}{l}{} & \multicolumn{1}{l}{} & \multicolumn{1}{l}{} &  &  \multicolumn{1}{l}{} & \multicolumn{1}{l}{} &  \multicolumn{1}{l}{} \\ 
+		Gradient boosting & 0.181** & 0.378* & \multicolumn{1}{c}{-0.198} &       & 0.235*** & 0.152  & 0.083 \\
+		& (0.082) & (0.228) & \multicolumn{1}{c}{(0.226)} &       & \multicolumn{1}{c}{(0.085)} & (0.109) & (0.106) \\
+		\addlinespace
+		Random forests & 0.202** & 0.443* & \multicolumn{1}{c}{-0.241} &       & 0.265*** & 0.172  & 0.092 \\
+		& (0.087) & (0.248) & \multicolumn{1}{c}{(0.236)} &       & (0.102) & (0.118) & (0.131) \\
+		\hline
+	\end{tabular}%
+				
+			}					
+				
+			
+		\end{center}
+	\end{myfontsize}
+\end{table}
+
+
+
+%%%%%%%%%%%%%%%%%
+%%% PLOTS %%%%%%%
+%%%%%%%%%%%%%%%%%
+
+
+
+\begin{landscape}
+	\begin{figure}
+		\begin{myfontsize}
+			\centering
+			\caption*{\textbf{Figure 2 of the paper}}
+			\parbox{9.25in}
+		
+			\begin{subfigure}{.6\textwidth}
+				\centering
+				\subcaption*{OLS}
+				\includegraphics[width=1.1\textwidth]{./Figure 2/variable_importance_SHAP_OLS.pdf}
+			\end{subfigure}
+			\begin{subfigure}{.6\textwidth}
+				\centering
+				\subcaption*{Elastic net}
+				\includegraphics[width=1.1\textwidth]{./Figure 2/variable_importance_SHAP_EN.pdf}
+			\end{subfigure}
+			\begin{subfigure}{.6\textwidth}
+				\centering
+				\subcaption*{Gradient boosting}
+				\includegraphics[width=1.1\textwidth]{./Figure 2/variable_importance_SHAP_GB.pdf}
+			\end{subfigure}\hfill
+			\begin{subfigure}{.6\textwidth}
+				\centering
+				\subcaption*{Random forest}
+				\includegraphics[width=1.135\textwidth]{./Figure 2/variable_importance_SHAP_RF.pdf}
+			\end{subfigure}
+			\label{fig:variable_importance_heatmap}
+		\end{myfontsize}
+	\end{figure}
+\end{landscape}
+
+
+\begin{landscape}
+	\begin{figure}
+		\begin{myfontsize}
+			\begin{center}
+				\caption*{\textbf{Figure 3 of the paper}}
+				\parbox{9.25in}
+				
+				\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 3/Figure3_alphaintercepttstat_GB.pdf}
+				\end{subfigure}
+				\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 3/Figure3_valueadded_GB.pdf}
+				\end{subfigure}
+				\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 3/Figure3_marketbetatstat_GB.pdf}
+				\end{subfigure}
+				\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 3/Figure3_R2_GB.pdf}
+				\end{subfigure}
+				
+				
+				
+			
+				
+			\end{center}
+		\end{myfontsize}
+	\end{figure}
+\end{landscape}
+
+\begin{landscape}
+	\begin{figure}
+		\begin{myfontsize}
+			\begin{center}
+				\caption*{\textbf{Figure 4 of the paper}}
+				\parbox{9.25in}
+				
+				
+				\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 4/Figure4_alphaintercepttstat_RF.pdf}
+				\end{subfigure}
+				\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 4/Figure4_valueadded_RF.pdf}
+				\end{subfigure}
+				\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 4/Figure4_marketbetatstat_RF.pdf}
+				\end{subfigure}
+				\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 4/Figure4_R2_RF.pdf}
+				\end{subfigure}
+				
+				
+			\end{center}
+		\end{myfontsize}
+	\end{figure}
+\end{landscape}
+
+%\begin{landscape}
+\begin{figure}
+	\begin{myfontsize}
+		\begin{center}
+			\caption*{\textbf{Figure 5 of the paper}}
+			\parbox{7.25in}
+				
+			\begin{subcaptionbox}{Gradient boosting}
+				[1.1\textwidth]{\includegraphics[width=7.5in]{./Figure 5/interaction_importance_SHAP_GB.pdf}\vspace{1cm}}
+			\end{subcaptionbox}
+			\begin{subcaptionbox}{Random forest}
+				[1.1\textwidth]{\includegraphics[width=7.5in]{./Figure 5/interaction_importance_SHAP_RF.pdf}}
+			\end{subcaptionbox}
+			\label{fig:interactions}
+		\end{center}
+	\end{myfontsize}
+\end{figure}
+%\end{landscape}
+
+\begin{landscape}
+	\begin{figure}
+		\begin{myfontsize}
+			\begin{center}
+				\caption*{\textbf{Figure 6 of the paper}}
+				\parbox{9.25in}
+				
+				
+				\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 6/Figure6_Interaction_alphaintercepttstat_marketbetatstat_GB.pdf}
+				\end{subfigure}
+				\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 6/Figure6_Interaction_alphaintercepttstat_R2_GB.pdf}
+				\end{subfigure}
+				\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 6/Figure6_Interaction_valueadded_marketbetatstat_GB.pdf}
+				\end{subfigure}
+				\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 6/Figure6_Interaction_valueadded_R2_GB.pdf}
+				\end{subfigure}
+				
+				
+				
+				
+				
+			\end{center}
+		\end{myfontsize}
+	\end{figure}
+\end{landscape}
+
+
+\begin{landscape}
+	\begin{figure}
+		\begin{myfontsize}
+			\begin{center}
+				\caption*{\textbf{Figure 7 of the paper}}
+				\parbox{9.25in}
+				
+				
+						\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 7/Figure7_Interaction_alphaintercepttstat_marketbetatstat_RF.pdf}
+				\end{subfigure}
+				\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 7/Figure7_Interaction_alphaintercepttstat_R2_RF.pdf}
+				\end{subfigure}
+				\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 7/Figure7_Interaction_valueadded_marketbetatstat_RF.pdf}
+				\end{subfigure}
+				\begin{subfigure}{.6\textwidth}
+					\centering
+					\includegraphics[width=1\textwidth]{./Figure 7/Figure7_Interaction_valueadded_R2_RF.pdf}
+				\end{subfigure}
+				
+				
+			\end{center}
+		\end{myfontsize}
+	\end{figure}
+\end{landscape}
+
+
+\begin{landscape}
+	\begin{figure}
+		\begin{myfontsize}
+			\begin{center}
+				\caption*{\textbf{Figure 8 of the paper}}
+				\parbox{9.25in}
+			
+				
+				\includegraphics[width=9in]{./Figure 8/time_evolution_SHAP_GB.pdf}
+				
+				\label{fig:time evolution SHAP GB}
+			\end{center}
+		\end{myfontsize}
+	\end{figure}
+\end{landscape}
+
+\begin{landscape}
+	\begin{figure}
+		\begin{myfontsize}
+			\begin{center}
+				\caption*{\textbf{Figure 9 of the paper}}
+				\parbox{9.25in}
+							
+				\includegraphics[width=9in]{./Figure 9/time_evolution_SHAP_RF.pdf}
+				
+				\label{fig:time evolution SHAP RF}
+			\end{center}
+		\end{myfontsize}
+	\end{figure}
+\end{landscape}
+
+
+
+\clearpage
+\begin{landscape}
+	\begin{figure}
+		\begin{myfontsize}
+			\begin{center}
+				\caption*{\textbf{Figure 10 of the paper}}
+				\parbox{9.25in}
+				
+				
+					\includegraphics[width=7in]{./Figure 10/Figure10(fakedata).pdf}
+				
+				
+			\end{center}
+		\end{myfontsize}
+	\end{figure}
+\end{landscape}
+
+
+
+\begin{landscape}
+	\begin{figure}
+		\begin{myfontsize}
+			\begin{center}
+				\caption*{\textbf{Figure 11 of the paper}}
+				\parbox{9.25in}
+							
+				\includegraphics[width=9in]{./Figure 11/Figure_11.pdf}
+				
+
+			\end{center}
+		\end{myfontsize}
+	\end{figure}
+\end{landscape}
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
